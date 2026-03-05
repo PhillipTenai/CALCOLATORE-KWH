@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calcolatore kWh</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color:#6f9e9e;
+    text-align:center;
+}
+
+#contenitore{
+    background-color:rgb(90, 95, 167);
+    width:300px;
+    margin:80px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+input{
+    width:80%;
+    padding:8px;
+    margin:5px;
+}
+
+button{
+    padding:8px 15px;
+    margin-top:10px;
+    background-color:lightblue;
+    border:none;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="contenitore">
+
+<h2>Calcolatore kWh</h2>
+
+<input type="number" id="watt" placeholder="Potenza in Watt (es. 2000)">
+<br>
+
+<input type="number" id="ore" placeholder="Ore d'uso giornaliere">
+<br>
+
+<button onclick="calcolaKwh()">Calcola</button>
+
+<p id="risultato">Consumo: 0 kWh</p>
+
+</div>
+
+<script>
+
+function calcolaKwh(){
+
+let watt = document.getElementById("watt").value;
+let ore = document.getElementById("ore").value;
+
+let consumo = (watt * ore) / 1000;
+
+let risultato = document.getElementById("risultato");
+
+risultato.innerHTML = "Consumo: " + consumo + " kWh";
+
+}
+
+</script>
+
+</body>
+</html>
